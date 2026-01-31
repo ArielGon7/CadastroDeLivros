@@ -31,6 +31,11 @@ public class LivroController {
          livroService.delete(id);
     }
 
+    @PutMapping
+    public Livro replace(Long id, Livro livro){
+        return livroService.replace(id, livro);
+    }
+
 
 
 }
