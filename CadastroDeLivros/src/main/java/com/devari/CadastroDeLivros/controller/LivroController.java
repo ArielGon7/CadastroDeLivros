@@ -5,9 +5,7 @@ import com.devari.CadastroDeLivros.service.LivroService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -21,6 +19,16 @@ public class LivroController {
     @GetMapping
     public List<Livro> findAll(){
         return livroService.findALl();
+    }
+
+    @PostMapping
+    public Livro save(@RequestBody Livro livro){
+        return livroService.save(livro);
+    }
+
+    @DeleteMapping
+    public void  delete(Long id){
+         livroService.delete(id);
     }
 
 
