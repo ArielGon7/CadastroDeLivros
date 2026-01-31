@@ -2,14 +2,18 @@ package com.devari.CadastroDeLivros.service;
 
 import com.devari.CadastroDeLivros.domain.Livro;
 import com.devari.CadastroDeLivros.repository.LivroRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+@RequiredArgsConstructor
+@Service
 public class LivroService {
 
-    private LivroRepository livroRepository;
+    private final LivroRepository livroRepository;
 
-    public List<Livro> findALl() {
+    public List<Livro> findall() {
         return livroRepository.findAll();
     }
 
